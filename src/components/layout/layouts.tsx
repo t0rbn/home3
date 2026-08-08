@@ -14,14 +14,6 @@ function Layout(props: LayoutProps & { layoutClass: string }) {
     </div>
 }
 
-export function Grid(props: LayoutProps) {
-    return <div className={styles.gridContainer}>
-        <Layout layoutClass={styles.grid} {...props}>
-            {props.children}
-        </Layout>
-    </div>
-}
-
 interface ListProps {
     bigSpace?: boolean
 }

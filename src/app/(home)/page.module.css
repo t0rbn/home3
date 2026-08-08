@@ -5,15 +5,27 @@
     grid-gap: var(--size-padding-large);
 }
 
-@media screen and  (min-width: 75rem ) {
+@media screen and  (orientation: landscape) {
     .layout {
         grid-template-columns: 1fr 25rem;
-    }
 
-    /*.scenesGrid {*/
-    /*}*/
+        /*max-height: 100vh;*/
+        height: calc(100dvh - (2 * var(--size-padding-default)));
+        min-height: unset;
+
+        > * {
+            overflow: auto;
+        }
+    }
 }
 
+.scenesGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(calc(15 * var(--size-m)), 100%), 1fr));
+    grid-template-rows: auto;
+    grid-gap: var(--size-padding-default);
+
+}
 
 .deviceList {
     gap: var(--size-xxs);

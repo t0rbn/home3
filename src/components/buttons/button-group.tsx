@@ -9,17 +9,8 @@ interface ButtonGroupProps {
 
 }
 export function ButtonGroup(props: PropsWithChildren<ButtonGroupProps>) {
-
-
-    function Wrapper() {
-        if (props.connected) {
-            return <div className={styles.buttonGroupConnected}>{props.children}</div>
-        }
-        return <Grid>{props.children}</Grid>
-    }
-
     return <List>
         {props.label && <label>{props.label}</label>}
-        <Wrapper />
+        <div className={cns(styles.buttonGroup, [styles.connected, !!props.connected])}>{props.children}</div>
     </List>
 }

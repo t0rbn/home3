@@ -13,7 +13,7 @@ export default async function MainPage() {
     return <div className={styles.layout}>
         <List>
             <h1>Scenes</h1>
-            <Grid className={styles.scenesGrid}>{scenes.map(s => <SceneButton scene={s} key={s.id}/>)}</Grid>
+            <div className={styles.scenesGrid}>{scenes.map(s => <SceneButton scene={s} key={s.id}/>)}</div>
         </List>
 
        <Devices groups={groups} />
