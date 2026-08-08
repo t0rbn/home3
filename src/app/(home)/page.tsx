@@ -1,4 +1,4 @@
-import {Grid, List} from "@/components/layout/layouts";
+import {List} from "@/components/layout/layouts";
 import {connection} from "next/server";
 import {getGroups, getScenes} from "@/app/tradfri-service";
 import {SceneButton} from "@/app/(home)/scene-button";
@@ -16,7 +16,7 @@ export default async function MainPage() {
             <div className={styles.scenesGrid}>{scenes.map(s => <SceneButton scene={s} key={s.id}/>)}</div>
         </List>
 
-       <Devices groups={groups} />
+        <Devices groups={groups}/>
     </div>
 }
 
