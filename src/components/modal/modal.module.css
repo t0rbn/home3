@@ -1,9 +1,6 @@
 .backdrop {
     position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    right: 0;
+    inset: 0;
     background-color: hsl(0 0% 0% / .5);
     backdrop-filter: blur(var(--size-s));
 
@@ -19,6 +16,12 @@
         .modal {
             transform: translateY(100%);
         }
+    }
+
+    .backdropLink {
+        position: absolute;
+        /*inset: 0;*/
+        user-select: none;
     }
 
     .modal {

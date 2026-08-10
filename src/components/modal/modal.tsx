@@ -8,6 +8,13 @@ interface ModalProps {
 }
 export function Modal(props: PropsWithChildren<ModalProps>) {
     return <div className={styles.backdrop}>
+        <Link
+            href={props.closeHref ?? '/'}
+            className={styles.backdropLink}
+            aria-hidden="true"
+            tabIndex={-1}
+            prefetch={false}
+        />
         <main role="dialog" className={styles.modal}>
             <Link href={props.closeHref ?? '/'} className={styles.closeLink}>
                 <Icon icon="close" />

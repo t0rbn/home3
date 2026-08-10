@@ -21,7 +21,7 @@
 
 .scenesGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(calc(12 * var(--size-m)), 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(calc(12 * var(--size-m)), 1fr));
     grid-template-rows: auto;
     grid-gap: var(--size-padding-default);
 
