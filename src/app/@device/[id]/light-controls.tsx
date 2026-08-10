@@ -14,11 +14,11 @@ export function BrightnessControls(props: { light: TradfriLight }) {
     const router = useRouter()
     const [optimisticBrightness, setOptimisticBrightness] = useOptimistic(props.light.brightness)
 
-    const handleClick = (brightness: number) => startTransition(async () => {
-        setOptimisticBrightness(brightness)
+    const handleClick = async (brightness: number) => {
+        startTransition(() => setOptimisticBrightness(brightness))
         await setLightBrightness(props.light.id, brightness)
         router.refresh()
-    })
+    }
 
     const stops = [
         {icon: 'power_settings_new', value: 0, activeFn: () => !!optimisticBrightness},

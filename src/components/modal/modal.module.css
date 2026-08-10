@@ -20,7 +20,7 @@
 
     .backdropLink {
         position: absolute;
-        /*inset: 0;*/
+        inset: 0;
         user-select: none;
     }
 

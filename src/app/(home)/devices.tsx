@@ -13,11 +13,11 @@ function PlugButton(props: { plug: TradfriPlug }) {
     const router = useRouter();
     const [optimisticOn, setOptimisticOn] = useOptimistic(props.plug.isOn)
 
-    const handleClick = () => startTransition(async () => {
-        setOptimisticOn(!optimisticOn);
+    const handleClick = async () => {
+        startTransition(async () => setOptimisticOn(!optimisticOn))
         await togglePlug(props.plug.id)
         router.refresh()
-    })
+    }
 
     return <StateButton
         onClick={handleClick}
