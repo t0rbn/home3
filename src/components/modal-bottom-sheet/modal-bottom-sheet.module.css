@@ -1,0 +1,43 @@
+.modal {
+    &::backdrop {
+        transition: var(--transition-starting);
+        background-color: hsla(0 0% 0% / .75);
+        backdrop-filter: blur(var(--size-xs));
+    }
+
+    margin: 0 var(--size-padding-default);
+    align-self: end;
+    justify-self: center;
+    width: min(100svw, 50rem);
+    padding: var(--size-padding-large);
+    background-color: var(--color-bg);
+    color: inherit;
+
+    transition: var(--transition-starting);
+    border-top-left-radius: var(--size-xxl);
+    border-top-right-radius: var(--size-xxl);
+    border: var(--size-xxs) solid var(--color-border);
+    border-bottom: none;
+
+    .dragButton {
+        padding: 0;
+        align-self: center;
+        background: unset;
+        box-shadow: none;
+        border: unset;
+    }
+
+    @starting-style {
+        transform: translateY(100%);
+        &::backdrop {
+            opacity: 0;
+        }
+    }
+    &:not([open]) {
+        transform: translateY(100%);
+        &::backdrop {
+            opacity: 0;
+        }
+    }
+}
+

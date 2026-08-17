@@ -5,7 +5,6 @@ import {cns} from "@/utils/cns";
 import Link from "next/link";
 import {CSSProperties, PropsWithChildren} from "react";
 import {Icon} from "@/components/icon/icon";
-import {List} from "@/components/layout/layouts";
 
 export type BaseButtonProps = {
     ariaLabel?: string,
@@ -16,9 +15,18 @@ export type BaseButtonProps = {
     href: string,
     scroll?: boolean,
     onClick?: never,
+    command?: never,
+    commandFor?: never,
 } | {
     onClick: () => void;
     href?: never,
+    command?: never,
+    commandFor?: never,
+} | {
+    command: string,
+    commandFor: string,
+    href?: never,
+    onClick?: never,
 })
 
 function BaseButton(props: PropsWithChildren<BaseButtonProps>) {
@@ -34,6 +42,9 @@ function BaseButton(props: PropsWithChildren<BaseButtonProps>) {
     if (props.onClick) {
         return <button onClick={() => props.onClick()} {...commonProps}>{props.children}</button>
     }
+    if (props.command && props.commandFor) {
+        return <button command={props.command} commandfor={props.commandFor} {...commonProps}>{props.children}</button>
+    }
     return null
 }
 
@@ -44,10 +55,10 @@ interface IconButtonProps {
 
 export function IconButton(props: BaseButtonProps & IconButtonProps) {
     const {icon, ariaLabel, className, ...baseProps} = props
-    const allClasses = cns(styles.defaultButton, className)
+    const allClasses = cns(styles.iconButton, className)
 
     return <BaseButton {...baseProps} ariaLabel={ariaLabel} className={allClasses}>
-        {icon ? <Icon icon={icon} className={styles.defaultButtonIcon} variant={props.isActive ? 'filled' : 'outlined'}/> : <span>&nbsp;</span>}
+        {icon ? <Icon icon={icon} className={styles.icon} variant={props.isActive ? 'filled' : 'outlined'}/> : <span>&nbsp;</span>}
     </BaseButton>
 }
 

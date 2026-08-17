@@ -194,11 +194,6 @@ export async function activateScene(sceneId: number): Promise<void> {
     await operationTimeout()
 }
 
-export async function getDevice(id: number): Promise<TradfriDevice> {
-    await init()
-    return mapDevice(accessories.find(device => device.instanceId === id)!)!
-}
-
 export async function setLightBrightness(lightId: number, newBrightness: number): Promise<void> {
     await init()
     await accessories.find(a => a.instanceId === lightId && a.type === AccessoryTypes.lightbulb)?.lightList[0].setBrightness(newBrightness * 100, 0)

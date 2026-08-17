@@ -1,31 +1,3 @@
-.gridContainer {
-    container-type: inline-size;
-}
-
-.grid {
-    --grid-columns: 2;
-
-    display: grid;
-    grid-template-columns: repeat( var(--grid-columns), 1fr);
-    grid-auto-rows: 1fr;
-    grid-gap: var(--size-padding-default);
-    grid-auto-flow: row;
-
-    @container  (min-inline-size: 40rem) {
-        --grid-columns: 3;
-    }
-
-
-    @container  (min-inline-size: 60rem) {
-        --grid-columns: 4;
-    }
-
-    @container  (min-inline-size: 80rem) {
-        --grid-columns: 5;
-    }
-}
-
-
 .list {
     display: flex;
     flex-direction: column;

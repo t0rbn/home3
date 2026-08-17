@@ -11,7 +11,7 @@
 }
 
 .sceneSkeleton, .buttonSkeleton {
-    border-radius: vaR(--border-radius-default);
+    border-radius: var(--border-radius-default);
     padding: var(--size-padding-default);
     background-color: var(--color-interactive);
     animation: pulse 2s infinite;

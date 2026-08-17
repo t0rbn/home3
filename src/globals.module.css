@@ -8,9 +8,9 @@ html.root {
     --size-xxl: 3rem;
 
     --size-padding-default: var(--size-m);
-    --size-padding-large: var(--size-xxl);
+    --size-padding-large: var(--size-xl);
 
-    --border-radius-default: vaR(--size-xl);
+    --border-radius-default: var(--size-xl);
 
     --z-index-hover: 2;
     --z-index-overlay: 10;
@@ -23,10 +23,10 @@ html.root {
     --color-contrast-0: hsl(0 0% 75%);
     --color-contrast-1: hsl(0 0% 100%);
 
-    --transition-default: all ease-out .1s;
-    --transition-starting: all ease-out .25s;
+    --transition-default: all ease-out .1s ;
+    --transition-starting: all ease-out .25s allow-discrete;
 
-    --shadow-default: 0 0 var(--size-s) hsl(0 0% 0% / .5);
+    --shadow-default: 0 0 var(--size-s) hsl(0 0% 0% / .75);
     --filter-hover: brightness(1.1) saturate(1.1);
 }
 

@@ -1,13 +1,14 @@
 "use client";
 
 import {TradfriDevice, TradfriGroup, TradfriLight, TradfriPlug} from "@/types/tradfri";
-import {IconButton, StateButton} from "@/components/buttons/buttons";
+import {StateButton} from "@/components/buttons/buttons";
 import {startTransition, useOptimistic} from "react";
 import {useRouter} from "next/navigation";
 import {togglePlug} from "@/app/tradfri-service";
 import styles from "./page.module.css"
-import {cns} from "@/utils/cns";
 import {List} from "@/components/layout/layouts";
+import {BrightnessControls, RgbSpectrumControls, WhiteSpectrumControls} from "@/components/light-controls/light-controls";
+import {ModalBottomSheet} from "@/components/modal-bottom-sheet/modal-bottom-sheet";
 
 function PlugButton(props: { plug: TradfriPlug }) {
     const router = useRouter();
@@ -30,15 +31,27 @@ function PlugButton(props: { plug: TradfriPlug }) {
 }
 
 function LightButton(props: { light: TradfriLight }) {
-    return <StateButton
-        href={`/${props.light.id}`}
-        scroll={false}
-        label={props.light.name}
-        statusLine={props.light.brightness ? (`${Math.round(100 * props.light.brightness)}%`) : 'off'}
-        icon="lightbulb_2"
-        isActive={props.light.brightness > 0}
-        activeColor={props.light.color}
-    />
+    const modalId = `light-${props.light.id}`
+
+    return <>
+        <StateButton
+            command="show-modal"
+            commandFor={modalId}
+            label={props.light.name}
+            statusLine={props.light.brightness ? (`${Math.round(100 * props.light.brightness)}%`) : 'off'}
+            icon="lightbulb_2"
+            isActive={props.light.brightness > 0}
+            activeColor={props.light.color}
+        />
+        <ModalBottomSheet id={modalId}>
+            <List bigSpace>
+                <h1>{props.light.name}</h1>
+                <BrightnessControls light={props.light}/>
+                {props.light.spectrum === 'white' && <WhiteSpectrumControls light={props.light}/>}
+                {props.light.spectrum === 'rgb' && <RgbSpectrumControls light={props.light}/>}
+            </List>
+        </ModalBottomSheet>
+    </>
 }
 
 function DeviceButton(props: { device: TradfriDevice }) {
