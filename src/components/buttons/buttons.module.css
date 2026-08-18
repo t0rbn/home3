@@ -1,7 +1,7 @@
 .buttonGroup {
     display: grid;
     grid-gap: var(--size-padding-default);
-    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
 
     > * {
         min-width: 0;
@@ -13,7 +13,6 @@
         align-items: center;
         justify-content: flex-start;
         gap: var(--size-xxs);
-
 
         box-shadow: var(--shadow-default);
         border-radius: var(--border-radius-default);
@@ -38,9 +37,6 @@
         }
     }
 }
-
-
-
 
 .baseButton {
     appearance: none;

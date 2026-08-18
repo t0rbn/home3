@@ -1,7 +1,7 @@
 "use client"
 
 import {TradfriLight} from "@/types/tradfri";
-import {IconButton} from "@/components/buttons/buttons";
+import {IconButton, StateButton} from "@/components/buttons/buttons";
 import {ButtonGroup} from "@/components/buttons/button-group";
 import {useRouter} from "next/navigation";
 import {startTransition, useOptimistic} from "react";
@@ -9,8 +9,10 @@ import {setLightBrightness, setLightColor, setLightColorTemperature} from "@/app
 import config from '@/config.json'
 import {rgbArrayToHex} from "@/utils/color-utils";
 import {ColorInput} from "@/components/color-input/color-input";
+import {List} from "@/components/layout/layouts";
+import {ModalBottomSheet} from "@/components/modal-bottom-sheet/modal-bottom-sheet";
 
-export function BrightnessControls(props: { light: TradfriLight }) {
+ function BrightnessControls(props: { light: TradfriLight }) {
     const router = useRouter()
     const [optimisticBrightness, setOptimisticBrightness] = useOptimistic(props.light.brightness)
 
@@ -42,7 +44,7 @@ export function BrightnessControls(props: { light: TradfriLight }) {
     </ButtonGroup>
 }
 
-export function WhiteSpectrumControls(props: { light: TradfriLight }) {
+ function WhiteSpectrumControls(props: { light: TradfriLight }) {
     const router = useRouter();
     const handleClick = (value: number) => setLightColorTemperature(props.light.id, value).then(router.refresh)
 
@@ -64,7 +66,7 @@ export function WhiteSpectrumControls(props: { light: TradfriLight }) {
     </ButtonGroup>
 }
 
-export function RgbSpectrumControls(props: { light: TradfriLight }) {
+ function RgbSpectrumControls(props: { light: TradfriLight }) {
     const router = useRouter();
     const handleClick = (c: string) => setLightColor(props.light.id, c).then(router.refresh)
 
@@ -84,15 +86,39 @@ export function RgbSpectrumControls(props: { light: TradfriLight }) {
             }
         </ButtonGroup>
         <ButtonGroup label="RGB">
-        {
-            config.tradfri.colors.rgb.map(rgbArrayToHex).map(c => <IconButton
-                ariaLabel={`Set RGB color ${c}`}
-                onClick={() => handleClick(c)}
-                style={{backgroundColor: c}}
-                key={c}
-            />)
-        }
-        <ColorInput onSelected={handleClick} />
-    </ButtonGroup>
-        </>
+            {
+                config.tradfri.colors.rgb.map(rgbArrayToHex).map(c => <IconButton
+                    ariaLabel={`Set RGB color ${c}`}
+                    onClick={() => handleClick(c)}
+                    style={{backgroundColor: c}}
+                    key={c}
+                />)
+            }
+            <ColorInput onSelected={handleClick}/>
+        </ButtonGroup>
+    </>
+}
+
+export function LightButton(props: { light: TradfriLight }) {
+    const modalId = `light-${props.light.id}`
+
+    return <>
+        <StateButton
+            command="show-modal"
+            commandFor={modalId}
+            label={props.light.name}
+            statusLine={props.light.brightness ? (`${Math.round(100 * props.light.brightness)}%`) : 'off'}
+            icon="lightbulb_2"
+            isActive={props.light.brightness > 0}
+            activeColor={props.light.color}
+        />
+        <ModalBottomSheet id={modalId}>
+            <List bigSpace>
+                <h1>{props.light.name}</h1>
+                <BrightnessControls light={props.light}/>
+                {props.light.spectrum === 'white' && <WhiteSpectrumControls light={props.light}/>}
+                {props.light.spectrum === 'rgb' && <RgbSpectrumControls light={props.light}/>}
+            </List>
+        </ModalBottomSheet>
+    </>
 }
