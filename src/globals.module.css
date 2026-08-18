@@ -26,8 +26,8 @@ html.root {
 
     --transition-time-default: .1s;
     --transition-time-starting: .25s;
-    --transition-default: all ease-out var(--transition-time-default);
-    --transition-starting: all ease-out var(--transition-time-starting);
+    --transition-default: all ease-out var(--transition-time-default) allow-discrete;
+    --transition-starting: all ease-out var(--transition-time-starting) allow-discrete;
 
     --shadow-default: 0 0 var(--size-s) hsl(0 0% 0% / .5);
     --filter-hover: brightness(1.1) saturate(1.1);
