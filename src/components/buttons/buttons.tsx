@@ -68,10 +68,10 @@ interface ImageButtonProps {
 }
 
 export function ImageButton(props: BaseButtonProps & ImageButtonProps) {
-    const {image, label, className, ...baseProps} = props
+    const {image, label, className, style, ...baseProps} = props
     const allClasses = cns(styles.imageButton, className)
 
-    return <BaseButton {...baseProps} ariaLabel={props.label} className={allClasses} style={{'--image-bg': `url("${image}")`}}>
+    return <BaseButton {...baseProps} ariaLabel={props.label} className={allClasses} style={{...style, '--image-bg': `url("${image}")`}}>
         <label>{props.label}</label>
     </BaseButton>
 }

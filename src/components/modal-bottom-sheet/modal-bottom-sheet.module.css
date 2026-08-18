@@ -1,8 +1,7 @@
 .modal {
     &::backdrop {
         transition: var(--transition-starting);
-        background-color: hsla(0 0% 0% / .75);
-        backdrop-filter: blur(var(--size-xs));
+        background-color: hsla(0 0% 0% / .5);
     }
 
     margin: 0 var(--size-padding-default);
@@ -10,7 +9,8 @@
     justify-self: center;
     width: min(100svw, 50rem);
     padding: var(--size-padding-large);
-    background-color: var(--color-bg);
+    background-color: var(--color-elevated);
+    backdrop-filter: blur(var(--size-xl));
     color: inherit;
 
     transition: var(--transition-starting);
@@ -33,6 +33,7 @@
             opacity: 0;
         }
     }
+
     &:not([open]) {
         transform: translateY(100%);
         &::backdrop {

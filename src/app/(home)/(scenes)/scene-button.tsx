@@ -1,7 +1,7 @@
 "use client"
 
 import {TradfriScene} from "@/types/tradfri";
-import {IconButton, ImageButton} from "@/components/buttons/buttons";
+import {ImageButton} from "@/components/buttons/buttons";
 import {activateScene} from "@/app/tradfri-service";
 import {useRouter} from "next/navigation";
 

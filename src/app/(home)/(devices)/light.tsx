@@ -12,7 +12,7 @@ import {ColorInput} from "@/components/color-input/color-input";
 import {List} from "@/components/layout/layouts";
 import {ModalBottomSheet} from "@/components/modal-bottom-sheet/modal-bottom-sheet";
 
- function BrightnessControls(props: { light: TradfriLight }) {
+function BrightnessControls(props: { light: TradfriLight }) {
     const router = useRouter()
     const [optimisticBrightness, setOptimisticBrightness] = useOptimistic(props.light.brightness)
 
@@ -44,7 +44,7 @@ import {ModalBottomSheet} from "@/components/modal-bottom-sheet/modal-bottom-she
     </ButtonGroup>
 }
 
- function WhiteSpectrumControls(props: { light: TradfriLight }) {
+function WhiteSpectrumControls(props: { light: TradfriLight }) {
     const router = useRouter();
     const handleClick = (value: number) => setLightColorTemperature(props.light.id, value).then(router.refresh)
 
@@ -66,7 +66,7 @@ import {ModalBottomSheet} from "@/components/modal-bottom-sheet/modal-bottom-she
     </ButtonGroup>
 }
 
- function RgbSpectrumControls(props: { light: TradfriLight }) {
+function RgbSpectrumControls(props: { light: TradfriLight }) {
     const router = useRouter();
     const handleClick = (c: string) => setLightColor(props.light.id, c).then(router.refresh)
 

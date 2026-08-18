@@ -4,5 +4,6 @@ export const AVAILABLE_ICONS = [
     'palette',
     'power_settings_new',
     'toggle_off',
-    'toggle_on'
+    'toggle_on',
+    'progress_activity'
 ]

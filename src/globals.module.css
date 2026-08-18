@@ -16,6 +16,7 @@ html.root {
     --z-index-overlay: 10;
 
     --color-bg: hsl(0 0% 10%);
+    --color-elevated: hsl(0 0% 10% / .5);
     --color-interactive: hsl(0 0% 20%);
     --color-border: hsl(0 0% 30%);
     --color-active: hsl(0 0% 80%);
@@ -23,10 +24,12 @@ html.root {
     --color-contrast-0: hsl(0 0% 75%);
     --color-contrast-1: hsl(0 0% 100%);
 
-    --transition-default: all ease-out .1s ;
-    --transition-starting: all ease-out .25s allow-discrete;
+    --transition-time-default: .1s;
+    --transition-time-starting: .25s;
+    --transition-default: all ease-out var(--transition-time-default);
+    --transition-starting: all ease-out var(--transition-time-starting);
 
-    --shadow-default: 0 0 var(--size-s) hsl(0 0% 0% / .75);
+    --shadow-default: 0 0 var(--size-s) hsl(0 0% 0% / .5);
     --filter-hover: brightness(1.1) saturate(1.1);
 }
 
