@@ -1,16 +1,19 @@
 .modal {
     &::backdrop {
+        padding: 0;
+        margin: 0;
         transition: var(--transition-starting);
         background-color: hsla(0 0% 0% / .5);
     }
 
-    margin: 0 var(--size-padding-default);
+    margin: 0;
     align-self: end;
     justify-self: center;
     width: min(100svw, 50rem);
+    max-width: unset;
     padding: var(--size-padding-large);
     background-color: var(--color-elevated);
-    backdrop-filter: blur(var(--size-xl));
+    backdrop-filter: blur(var(--size-l));
     color: inherit;
 
     transition: var(--transition-starting);
