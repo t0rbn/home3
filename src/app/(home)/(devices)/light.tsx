@@ -14,7 +14,7 @@ import {ModalBottomSheet} from "@/components/modal-bottom-sheet/modal-bottom-she
 
 function BrightnessControls(props: { light: TradfriLight }) {
     const router = useRouter()
-    const [optimisticBrightness, setOptimisticBrightness] = useOptimistic(props.light.brightness)
+    const [optimisticBrightness, setOptimisticBrightness] = useOptimistic(.01 * (Math.ceil(100 * props.light.brightness))) // tradfri scenes set to not quite the correct value, e.g. 0.749 for .75
 
     const handleClick = async (brightness: number) => {
         startTransition(() => setOptimisticBrightness(brightness))
