@@ -4,6 +4,7 @@ const nextConfig = {
     distDir: 'build',
     reactCompiler: true,
     cacheComponents: true,
+    partialPrefetching: true
 };
 
 module.exports = nextConfig;

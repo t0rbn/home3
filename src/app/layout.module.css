@@ -7,11 +7,11 @@ html.root {
     body {
         margin: 0;
         background-color: var(--color-bg);
-        padding: var(--size-padding-default);
+        padding: var(--size-padding-container);
 
         color: var(--color-contrast-0);
         font-family: "Inter", serif;
-        font-size: var(--size-m);
+        font-size: var(--size-font-default);
         line-height: 1;
 
         * {
@@ -28,17 +28,7 @@ html.root {
     }
 
     h1 {
-        font-size: var(--size-xl);
-        /*font-weight: 600;*/
-    }
-
-    h2 {
-        font-size: var(--size-l);
-        /*font-weight: 600;*/
-    }
-
-    h3 {
-        font-size: var(--size-m);
+        font-size: var(--size-font-headline);
         /*font-weight: 600;*/
     }
 }

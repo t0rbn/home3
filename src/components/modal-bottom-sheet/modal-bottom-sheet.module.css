@@ -3,24 +3,25 @@
         padding: 0;
         margin: 0;
         transition: var(--transition-starting);
-        background-color: hsla(0 0% 0% / .5);
+        background-color: hsla(0 0% 0% / .75);
+        backdrop-filter: blur(vaR(--size-xs));
     }
 
     margin: 0;
     align-self: end;
     justify-self: center;
-    width: min(100svw, 50rem);
+    width: min(100%, 50rem);
     max-width: unset;
-    padding: var(--size-padding-large);
-    background-color: var(--color-elevated);
+    padding: var(--size-padding-container);
+    background-color: var(--color-bg);
     backdrop-filter: blur(var(--size-l));
     color: inherit;
 
     transition: var(--transition-starting);
-    border-top-left-radius: var(--size-xxl);
-    border-top-right-radius: var(--size-xxl);
-    border: var(--size-xxs) solid var(--color-border);
-    border-bottom: none;
+    border: none;
+
+    border-top-left-radius: var(--size-border-radius);
+    border-top-right-radius: var(--size-border-radius);
 
     .dragButton {
         padding: 0;

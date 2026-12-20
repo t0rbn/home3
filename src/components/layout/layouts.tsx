@@ -1,6 +1,7 @@
 import {CSSProperties, PropsWithChildren} from "react";
 import styles from "./layouts.module.css"
 import {cns} from "@/utils/cns";
+import {La_Belle_Aurore} from "next/dist/compiled/@next/font/dist/google";
 
 type LayoutProps = PropsWithChildren<{
     className?: string,
@@ -20,5 +21,11 @@ interface ListProps {
 export function List(props: LayoutProps & ListProps) {
     return <Layout layoutClass={cns(styles.list, [styles.bigSpace, !!props.bigSpace])} {...props}>
         {props.children}
+    </Layout>
+}
+
+export function Grid(props: LayoutProps) {
+    return <Layout layoutClass={styles.grid}>
+        <div>{props.children}</div>
     </Layout>
 }

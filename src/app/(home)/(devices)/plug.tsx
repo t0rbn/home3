@@ -4,7 +4,7 @@ import {TradfriPlug} from "@/types/tradfri";
 import {useRouter} from "next/navigation";
 import {startTransition, useOptimistic} from "react";
 import {togglePlug} from "@/app/tradfri-service";
-import {StateButton} from "@/components/buttons/buttons";
+import {Button} from "@/components/buttons/buttons";
 
 export function PlugButton(props: { plug: TradfriPlug }) {
     const router = useRouter();
@@ -16,11 +16,10 @@ export function PlugButton(props: { plug: TradfriPlug }) {
         router.refresh()
     }
 
-    return <StateButton
+    return <Button
         onClick={handleClick}
-        label={props.plug.name}
-        statusLine={optimisticOn ? 'on' : 'off'}
         icon={optimisticOn ? 'toggle_on' : 'toggle_off'}
         isActive={optimisticOn}
+        label={props.plug.name}
     />
 }

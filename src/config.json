@@ -6,23 +6,25 @@
     },
     "colors": {
       "white": [
-        "#f5faf6",
+        "#efd275",
         "#f1e0b5",
-        "#efd275"
+        "#f5faf6"
       ],
       "rgb": [
-        [1, 0.33,    0],
-        [1,    0,    0],
 
-        [0,    1,    0],
-        [0,    1, 0.75],
+        "#ff3f00",
+        "#ff0000",
+        
+        "#00ff00",
+        "#0000ff",
 
-        [0,    0,    1],
-        [1,    0,    1],
-        [1,    0,  0.5]
+        "#ff0054",
+        "#ff007f",
+        "#ff00ff"
       ]
     },
     "priorityScenes": ["Default", "All off", "Work"],
     "actionResponseWaitTimeMs": 2000
   }
 }
+

@@ -1,9 +1,29 @@
 .list {
     display: flex;
     flex-direction: column;
-    gap: var(--size-padding-default);
+    gap: var(--size-spacing);
 
     &.bigSpace {
-        gap: var(--size-padding-large);
+        gap: var(--size-spacing-unrelated);
+    }
+}
+
+.grid {
+    container-type: inline-size;
+
+    > div {
+        display: grid;
+        grid-auto-rows: auto;
+        grid-gap: var(--size-spacing);
+
+        grid-template-columns: repeat(2, 2fr);
+
+        @container(min-width: 40rem) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        @container(min-width: 50rem) {
+            grid-template-columns: repeat(4, 1fr);
+        }
     }
 }

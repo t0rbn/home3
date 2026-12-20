@@ -4,23 +4,28 @@ html.root {
     --size-s: .5rem;
     --size-m: 1rem;
     --size-l: 1.5rem;
-    --size-xl: 2rem;
-    --size-xxl: 3rem;
+    --size-xl: 3rem;
+    --size-xxl: 5rem;
 
-    --size-padding-default: var(--size-m);
-    --size-padding-large: var(--size-xl);
 
-    --border-radius-default: var(--size-xl);
+    --size-font-default: var(--size-m);
+    --size-font-headline: var(--size-l);
+
+    --size-border-radius: var(--size-xl);
+
+    --size-spacing: var(--size-m);
+    --size-spacing-unrelated: var(--size-xl);
+    --size-spacing-connected: var(--size-xxs);
+
+    --size-padding-container: var(--size-m);
+
 
     --z-index-hover: 2;
     --z-index-overlay: 10;
 
     --color-bg: hsl(0 0% 10%);
-    --color-elevated: hsl(0 0% 10% / .5);
     --color-interactive: hsl(0 0% 20%);
-    --color-border: hsl(0 0% 30%);
-    --color-active: hsl(0 0% 80%);
-
+    --color-active: hsl(0 0% 75%);
     --color-contrast-0: hsl(0 0% 75%);
     --color-contrast-1: hsl(0 0% 100%);
 
@@ -29,7 +34,6 @@ html.root {
     --transition-default: all ease-out var(--transition-time-default) allow-discrete;
     --transition-starting: all ease-out var(--transition-time-starting) allow-discrete;
 
-    --shadow-default: 0 0 var(--size-s) hsl(0 0% 0% / .5);
     --filter-hover: brightness(1.1) saturate(1.1);
 }
 

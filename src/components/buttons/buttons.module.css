@@ -1,68 +1,71 @@
 .buttonGroup {
     display: grid;
-    grid-gap: var(--size-padding-default);
-    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+    grid-gap: var(--size-spacing);
+    grid-template-columns: repeat(3, 1fr);
 
-    > * {
-        min-width: 0;
-    }
 
     &.connected {
         display: flex;
         flex-direction: row;
         align-items: center;
         justify-content: flex-start;
-        gap: var(--size-xxs);
+        gap: var(--size-spacing-connected);
 
-        box-shadow: var(--shadow-default);
-        border-radius: var(--border-radius-default);
-        border: var(--size-xxs) solid var(--color-border);
-        background-color: var(--color-border);
-
-        > button {
-            box-shadow: none;
-            border: none;
-            border-radius: 0;
+        > * {
             flex: 1 0 0;
 
-            &:first-child {
-                border-top-left-radius: var(--border-radius-default);
-                border-bottom-left-radius: var(--border-radius-default);
+            &:not(:first-child) {
+                border-top-left-radius: 0;
+                border-bottom-left-radius: 0;
             }
 
-            &:last-child {
-                border-top-right-radius: var(--border-radius-default);
-                border-bottom-right-radius: var(--border-radius-default);
+            &:not(:last-child) {
+                border-top-right-radius: 0;
+                border-bottom-right-radius: 0;
             }
         }
     }
 }
 
-.baseButton {
+.button {
     appearance: none;
     margin: 0;
     font: inherit;
     color: inherit;
     text-align: inherit;
     text-decoration: none;
-
     cursor: pointer;
+    border: none;
+
+
     background-color: var(--color-interactive);
-    padding: var(--size-m);
-    font-size: var(--size-m);
+    padding: var(--size-padding-container);
+    font-size: var(--size-font-default);
     overflow: hidden;
-    box-shadow: var(--shadow-default);
-    border: var(--size-xxs) solid var(--color-border);
-    border-radius: var(--border-radius-default);
+    border-radius: var(--size-border-radius);
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-default);
+
+    &:has(label:not(:empty)):has(.icon) {
+        justify-content: space-between;
+    }
 
     > * {
         cursor: inherit;
     }
 
-    transition: var(--transition-default);
+    label {
+        font-weight: normal;
+    }
 
-    &:hover {
-        filter: var(--filter-hover)
+    .icon {
+        --height: var(--size-l);
+        font-size: var(--height);
+        margin-block: calc(-.5 * (var(--height) - vaR(--size-font-default)));
     }
 
     &.active {
@@ -71,23 +74,8 @@
     }
 }
 
-.iconButton {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: var(--size-xs);
-
-    .icon {
-        font-size: var(--size-xl);
-        line-height: var(--size-m);
-    }
-}
-
 .imageButton {
     aspect-ratio: 1;
-    background-position: center;
-    background-size: 100%;
     display: flex;
     flex-direction: column;
     padding: 0;
@@ -97,6 +85,9 @@
 
     --image-bg: none;
     background-image: var(--image-bg);
+    background-position: center;
+    background-size: 100%;
+    background-repeat: no-repeat;
 
 
     @media (hover: hover) {
@@ -106,57 +97,12 @@
     }
 
     label {
-        color: #fff;
-        padding: var(--size-padding-default);
+        text-align: center;
+        color: var(--color-contrast-1);
+        padding: var(--size-padding-container);
         padding-top: var(--size-xxl);
         background-image: linear-gradient(to bottom, transparent, hsl(0 0% 0% /.5));
         display: block;
     }
 }
-
-
-.stateButton {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: var(--size-padding-default);
-
-    .stateButtonIconContainer {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        height: var(--size-xxl);
-        aspect-ratio: 1;
-
-        background-color: var(--color-bg);
-        border-radius: calc(var(--border-radius-default) - var(--size-padding-default));
-
-        .stateButtonIcon {
-            font-size: var(--size-l);
-        }
-    }
-
-    &.active {
-        background-color: var(--color-interactive);
-        color: var(--color-contrast-0);
-
-        .stateButtonIconContainer {
-            background-color: var(--color-active);
-            color: var(--color-bg)
-        }
-    }
-
-    .stateButtonLabel {
-        > * {
-            display: block;
-        }
-
-        > strong {
-            margin-bottom: var(--size-xs);
-        }
-    }
-}
-
 
