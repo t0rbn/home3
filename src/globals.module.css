@@ -1,4 +1,22 @@
 html.root {
+
+    --color-palette-white: #ffffff;
+    --color-palette-grey: #c0c0c0;
+    --color-palette-grey-dark: #808080;
+    --color-palette-black: #000000;
+    --color-palette-red: #ff0000;
+    --color-palette-red-dark: #800000;
+    --color-palette-green: #00ff00;
+    --color-palette-green-dark: #008000;
+    --color-palette-yellow: #ffff00;
+    --color-palette-yellow-dark: #808000;
+    --color-palette-blue: #0000ff;
+    --color-palette-blue-dark: #000080;
+    --color-palette-purple: #ff00ff;
+    --color-palette-purple-dark: #800080;
+    --color-palette-turquise: #00ffff;
+    --color-palette-turquise-dark: #008080;
+
     --size-xxs: .1rem;
     --size-xs: .25rem;
     --size-s: .5rem;
@@ -11,7 +29,7 @@ html.root {
     --size-font-default: var(--size-m);
     --size-font-headline: var(--size-l);
 
-    --size-border-radius: var(--size-xl);
+    --size-border-radius: 0;
 
     --size-spacing: var(--size-m);
     --size-spacing-unrelated: var(--size-xl);
@@ -23,18 +41,20 @@ html.root {
     --z-index-hover: 2;
     --z-index-overlay: 10;
 
-    --color-bg: hsl(0 0% 10%);
-    --color-interactive: hsl(0 0% 20%);
-    --color-active: hsl(0 0% 75%);
-    --color-contrast-0: hsl(0 0% 75%);
-    --color-contrast-1: hsl(0 0% 100%);
+    --color-bg: var(--color-palette-turquise-dark);
+    --color-interactive: var(--color-palette-grey);
+    --color-active: var(--color-palette-yellow);
+    --color-contrast-0: var(--color-palette-black);
+    --color-contrast-1: var(--color-palette-black);
 
-    --transition-time-default: .1s;
-    --transition-time-starting: .25s;
-    --transition-default: all ease-out var(--transition-time-default) allow-discrete;
-    --transition-starting: all ease-out var(--transition-time-starting) allow-discrete;
+    /*--transition-time-default: .05s;*/
+    /*--transition-time-starting: .25s;*/
+    /*--transition-default: all ease-out var(--transition-time-default) allow-discrete;*/
+    /*--transition-starting: all ease-out var(--transition-time-starting) allow-discrete;*/
 
     --filter-hover: brightness(1.1) saturate(1.1);
+
+    image-rendering: pixelated;
 }
 
 

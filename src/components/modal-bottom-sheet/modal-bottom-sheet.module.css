@@ -2,9 +2,9 @@
     &::backdrop {
         padding: 0;
         margin: 0;
-        transition: var(--transition-starting);
-        background-color: hsla(0 0% 0% / .75);
-        backdrop-filter: blur(vaR(--size-xs));
+        background-image: url('/dark-dither.png');
+        background-color: hsl(0 0% 0% / .5);
+        background-size: 4px;
     }
 
     margin: 0;
@@ -13,15 +13,17 @@
     width: min(100%, 50rem);
     max-width: unset;
     padding: var(--size-padding-container);
-    background-color: var(--color-bg);
+    background-color: var(--color-palette-grey);
     backdrop-filter: blur(var(--size-l));
     color: inherit;
 
-    transition: var(--transition-starting);
     border: none;
 
-    border-top-left-radius: var(--size-border-radius);
-    border-top-right-radius: var(--size-border-radius);
+    box-shadow: var(--size-xs) var(--size-xs) 0 vaR(--color-palette-black);
+    border-top: var(--size-xs) solid var(--color-palette-white);
+    border-left: var(--size-xs) solid var(--color-palette-white);
+    border-right: var(--size-xs) solid var(--color-palette-grey-dark);
+    border-bottom: var(--size-xs) solid var(--color-palette-grey-dark);
 
     .dragButton {
         padding: 0;

@@ -8,27 +8,15 @@
   "theme_color": "#222226",
   "icons": [
     {
-      "src": "./icon.svg",
-      "type": "image/svg",
-      "sizes": "any",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon_maskable.svg",
-      "type": "image/svg",
-      "sizes": "any",
-      "purpose": "maskable"
-    },
-    {
       "src": "./icon.png",
       "type": "image/png",
-      "sizes": "512x512",
+      "sizes": "32x32",
       "purpose": "any"
     },
     {
       "src": "./icon_maskable.png",
       "type": "image/png",
-      "sizes": "512x512",
+      "sizes": "32x32",
       "purpose": "maskable"
     }
   ]
