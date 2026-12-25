@@ -29,6 +29,5 @@ html.root {
 
     h1 {
         font-size: var(--size-font-headline);
-        /*font-weight: 600;*/
     }
 }

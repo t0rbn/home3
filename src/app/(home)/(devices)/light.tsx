@@ -1,14 +1,14 @@
 "use client"
 
 import {TradfriLight} from "@/types/tradfri";
-import {ButtonGroup} from "@/components/buttons/button-group";
 import {useRouter} from "next/navigation";
 import {startTransition, useOptimistic} from "react";
 import {setLightBrightness, setLightColor} from "@/app/tradfri-service";
 import config from '@/config.json'
-import {List} from "@/components/layout/layouts";
+import {Grid, List} from "@/components/layout/layouts";
 import {ModalBottomSheet} from "@/components/modal-bottom-sheet/modal-bottom-sheet";
 import {Button} from "@/components/buttons/buttons";
+import styles from "./lights.module.css"
 
 function BrightnessControls(props: { light: TradfriLight }) {
     const router = useRouter()
@@ -20,25 +20,23 @@ function BrightnessControls(props: { light: TradfriLight }) {
         router.refresh()
     }
 
-    const stops = [
-        {icon: 'power_settings_new', value: 0, activeFn: () => !!optimisticBrightness},
-        {value: 0.01},
-        {value: 0.25},
-        {value: 0.5},
-        {value: 0.75},
-        {value: 1}
-    ]
+    const stops = [0.01, 0.25, 0.5, 0.75, 1]
 
-    return <ButtonGroup label="Brightness" connected>
-        {
-            stops.map(stop => <Button
-                icon={stop.icon}
-                onClick={() => handleClick(stop.value)}
-                isActive={stop.activeFn ? stop.activeFn() : optimisticBrightness >= stop.value}
-                key={stop.value}
-            />)
-        }
-    </ButtonGroup>
+    return <div className={styles.controlContainer}>
+        <label>Brightness</label>
+        <div className={styles.brightnessButtonContainer}>
+        <Button icon="power_settings_new" onClick={() => handleClick(0)} />
+        <div className={styles.connected}>
+            {
+                stops.map(stop => <Button
+                    onClick={() => handleClick(stop)}
+                    isActive={optimisticBrightness >= stop}
+                    key={stop}
+                />)
+            }
+        </div>
+        </div>
+    </div>
 }
 
 function WhiteSpectrumControls(props: { light: TradfriLight }) {
@@ -50,15 +48,18 @@ function WhiteSpectrumControls(props: { light: TradfriLight }) {
     }
 
 
-    return <ButtonGroup label="White Spectrum" connected>
-        {
-            config.tradfri.colors.white.map(c => <Button
-                onClick={() => handleClick(c)}
-                style={{backgroundColor: c}}
-                key={c}
-            />)
-        }
-    </ButtonGroup>
+    return <div className={styles.controlContainer}>
+        <label>White Spectrum</label>
+        <div className={styles.connected}>
+            {
+                config.tradfri.colors.white.map(c => <Button
+                    onClick={() => handleClick(c)}
+                    style={{backgroundColor: c}}
+                    key={c}
+                />)
+            }
+        </div>
+    </div>
 }
 
 function RgbSpectrumControls(props: { light: TradfriLight }) {
@@ -69,7 +70,9 @@ function RgbSpectrumControls(props: { light: TradfriLight }) {
         return null
     }
 
-    return <ButtonGroup label="RGB">
+    return <div className={styles.controlContainer}>
+        <label>RGB</label>
+        <Grid>
         {
             config.tradfri.colors.rgb.map(c => <Button
                 onClick={() => handleClick(c)}
@@ -77,7 +80,9 @@ function RgbSpectrumControls(props: { light: TradfriLight }) {
                 key={c}
             />)
         }
-    </ButtonGroup>
+        </Grid>
+
+    </div>
 }
 
 export function LightButton(props: { light: TradfriLight }) {
