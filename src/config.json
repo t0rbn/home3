@@ -11,16 +11,15 @@
         "#f5faf6"
       ],
       "rgb": [
-
-        "#ff3f00",
+        "#ff5500",
         "#ff0000",
         
         "#00ff00",
         "#0000ff",
 
-        "#ff0054",
-        "#ff007f",
+        "#ff0080",
         "#ff00ff"
+
       ]
     },
     "priorityScenes": ["Default", "All off", "Work"],
