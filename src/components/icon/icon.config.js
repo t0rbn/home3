@@ -1,5 +1,5 @@
 export const AVAILABLE_ICONS = [
-    'drag_handle',
+    'close',
     'lightbulb_2',
     'palette',
     'power_settings_new',
