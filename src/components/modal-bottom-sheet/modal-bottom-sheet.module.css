@@ -2,8 +2,9 @@
     &::backdrop {
         padding: 0;
         margin: 0;
-        background-color: hsl(0 0% 0% / .75);
-        background-size: 4px;
+        transition: var(--transition-starting);
+        background-color: hsla(0 0% 0% / .75);
+        backdrop-filter: blur(vaR(--size-xs));
     }
 
     margin: 0;
@@ -12,27 +13,22 @@
     width: min(100%, 50rem);
     max-width: unset;
     padding: var(--size-padding-container);
-    background-color: var(--color-palette-grey);
+    background-color: var(--color-bg);
     backdrop-filter: blur(var(--size-l));
     color: inherit;
 
+    transition: var(--transition-starting);
     border: none;
 
-    box-shadow: var(--shadow-interactive);
-    border-top: var(--border-top-left);
-    border-left: var(--border-top-left);
-    border-right: var(--border-bottom-right);
-    border-bottom: var(--border-bottom-right);
+    border-top-left-radius: var(--size-border-radius);
+    border-top-right-radius: var(--size-border-radius);
 
-    .closeButton {
-        position: absolute;
-        top: var(--size-padding-container);
-        right: var(--size-padding-container);
-        padding: vaR(--size-xs);
-
-        &:hover {
-            transform: none;
-        }
+    .dragButton {
+        padding: 0;
+        align-self: center;
+        background: unset;
+        box-shadow: none;
+        border: unset;
     }
 
     @starting-style {
@@ -44,7 +40,6 @@
 
     &:not([open]) {
         transform: translateY(100%);
-
         &::backdrop {
             opacity: 0;
         }

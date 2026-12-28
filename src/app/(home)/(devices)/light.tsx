@@ -87,19 +87,15 @@ function RgbSpectrumControls(props: { light: TradfriLight }) {
 
 export function LightButton(props: { light: TradfriLight }) {
     const modalId = `light-${props.light.id}`
-    const styles = props.light.brightness ? {
-        backgroundColor: props.light.color,
-        color: `contrast-color(${props.light.color})`
-    } : null
 
     return <>
         <Button
             command="show-modal"
             commandFor={modalId}
+
             icon="lightbulb_2"
             label={props.light.name}
             isActive={props.light.brightness > 0}
-            style={styles}
         />
 
         <ModalBottomSheet id={modalId}>

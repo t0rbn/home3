@@ -22,13 +22,12 @@ export function ModalBottomSheet(props: PropsWithChildren<ModalBottomSheetProps>
         closedby="closerequest"
         onClick={handleClose}
     >
-        <Button icon="close" command="close" commandFor={props.id} className={styles.closeButton}/>
-        <main>
+        <List>
+            <Button icon="drag_handle" command="close" commandFor={props.id} className={styles.dragButton}/>
             <List bigSpace>
                 {props.children}
             </List>
-        </main>
-
+        </List>
 
     </dialog>
 }

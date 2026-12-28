@@ -13,7 +13,7 @@ export function SceneButton(props: { scene: TradfriScene }) {
 
     return <ImageButton
         label={props.scene.name}
-        image={`/scenes/resized/${props.scene.name}.jpg`}
+        image={`/scenes/${props.scene.name}.jpg`}
         onClick={handleClick}
     />
 }

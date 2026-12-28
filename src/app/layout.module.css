@@ -10,11 +10,7 @@ html.root {
         padding: var(--size-padding-container);
 
         color: var(--color-contrast-0);
-
-        font-family: "IBM Plex Serif", serif;
-        font-weight: 800;
-        font-style: normal;
-
+        font-family: "Inter", serif;
         font-size: var(--size-font-default);
         line-height: 1;
 
@@ -28,7 +24,7 @@ html.root {
         padding: 0;
         line-height: 1;
         color: var(--color-contrast-1);
-        font-weight: 600;
+        font-weight: normal;
     }
 
     h1 {
