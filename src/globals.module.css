@@ -44,9 +44,11 @@ html.root {
     --color-contrast-0: var(--color-palette-black);
     --color-contrast-1: var(--color-palette-black);
 
-    --border-top-left: var(--size-xxs) solid var(--color-palette-white);
-    --border-bottom-right: var(--size-xxs) solid var(--color-palette-grey-dark);
-    --shadow-interactive: var(--size-xs) var(--size-xs) 0 vaR(--color-palette-black);
+    --border-top-left: var(--size-xs) solid var(--color-palette-white);
+    --border-bottom-right: var(--size-xs) solid var(--color-palette-grey-dark);
+    /*--shadow-interactive: var(--size-xs) 0 0 vaR(--color-palette-black), 0 var(--size-xs) 0 vaR(--color-palette-black), var(--size-xs) var(--size-xs) 0 vaR(--color-palette-black) ;*/
+    --shadow-interactive:  var(--size-xs) var(--size-xs) 0 vaR(--color-palette-black) ;
+
 
     /*--transition-time-default: .05s;*/
     /*--transition-time-starting: .25s;*/
